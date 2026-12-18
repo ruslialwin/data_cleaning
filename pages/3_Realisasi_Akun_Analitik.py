@@ -39,6 +39,14 @@ company_options = {
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20260101-20260331",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20260401-20260630",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20260701-20261231"
+    ],
+    "ISA": [
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-isa-20260101-20260228",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-isa-20260301-20260430",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-isa-20260501-20260630",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-isa-20260701-20260831",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-isa-20260901-20261031",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-isa-20261101-20261231"
     ]
 }
 
@@ -486,6 +494,7 @@ elif source == "API":
 
                 company_map = {
                     2: "mul",
+                    3: "isa",
                     4: "bimp",
                     5: "bimr",
                     6: "bims",

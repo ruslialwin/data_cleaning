@@ -118,7 +118,8 @@ elif source == "API":
     "BIMR": "https://dashboard.mahkotagroup.com/api/powerbi-feed/produksi-harian-bimr-20250701-20261231",
     "BIMS": "https://dashboard.mahkotagroup.com/api/powerbi-feed/produksi-harian-bims-20250701-20261231",
     "MUL": "https://dashboard.mahkotagroup.com/api/powerbi-feed/produksi-harian-mul-20250701-20261231",
-    "KPNJ": "https://dashboard.mahkotagroup.com/api/powerbi-feed/produksi-harian-kpnj-20250701-20261231"
+    "KPNJ": "https://dashboard.mahkotagroup.com/api/powerbi-feed/produksi-harian-kpnj-20250701-20261231",
+    "ISA": "https://dashboard.mahkotagroup.com/api/powerbi-feed/produksi-harian-isa-20250701-20261231" 
     }
 
     selected_company = st.selectbox(
@@ -169,6 +170,7 @@ elif source == "API":
 
             company_map = {
                 2: "mul",
+                3: "isa",
                 4: "bimp",
                 5: "bimr",
                 6: "bims",

@@ -284,6 +284,14 @@ elif source == "API":
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-kpnj-20260101-20260331",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-kpnj-20260401-20260630",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-kpnj-20260701-20261231"
+        ],
+        "ISA": [
+           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260101-20260228",
+           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260301-20260430",
+           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260501-20260630",
+           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260701-20260831",
+           'https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260901-20261031',
+           'https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20261101-20261231'
         ]
     }
 
@@ -412,6 +420,7 @@ elif source == "API":
 
                 company_map = {
                     2: "mul",
+                    3: "isa",
                     4: "bimp",
                     5: "bimr",
                     6: "bims",
@@ -527,6 +536,14 @@ elif source == "API (Harian)":
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-kpnj-20260101-20260331",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-kpnj-20260401-20260630",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-kpnj-20260701-20261231"
+        ],
+        'ISA': [
+           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-isa-20260101-20260228",
+           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-isa-20260301-20260430",
+           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-isa-20260501-20260630",
+           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-isa-20260701-20260831",
+           'https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-isa-20260901-20261031',
+           'https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-rugi-harian-isa-20261101-20261231'
         ]
     }
 
@@ -660,6 +677,7 @@ elif source == "API (Harian)":
 
                 company_map = {
                     2: "mul",
+                    3: "isa",
                     4: "bimp",
                     5: "bimr",
                     6: "bims",
