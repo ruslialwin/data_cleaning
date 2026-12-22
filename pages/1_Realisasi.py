@@ -286,12 +286,15 @@ elif source == "API":
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-kpnj-20260701-20261231"
         ],
         "ISA": [
-           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260101-20260228",
-           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260301-20260430",
-           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260501-20260630",
-           "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260701-20260831",
-           'https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260901-20261031',
-           'https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20261101-20261231'
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20250701-20250831",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20250901-20251031",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20251101-20251231",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260101-20260228",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260301-20260430",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260501-20260630",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260701-20260831",
+            'https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20260901-20261031',
+            'https://dashboard.mahkotagroup.com/api/powerbi-feed/laba-dan-rugi-isa-20261101-20261231'
         ]
     }
 
