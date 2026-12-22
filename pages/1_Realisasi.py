@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import requests
 import re
+import calendar
 from io import BytesIO
 from datetime import datetime
 from auth import require_login
@@ -304,6 +305,54 @@ elif source == "API":
     )
 
     API_URLS = company_options[selected_company]
+    month_names = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ]
+    month_numbers = {name: number for number, name in enumerate(month_names, start=1)}
+    month_aliases = {
+        "jan": 1, "january": 1, "feb": 2, "february": 2,
+        "mar": 3, "march": 3, "apr": 4, "april": 4, "may": 5,
+        "jun": 6, "june": 6, "jul": 7, "july": 7, "agu": 8,
+        "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+        "okt": 10, "oct": 10, "october": 10, "nov": 11,
+        "november": 11, "des": 12, "dec": 12, "december": 12,
+    }
+    month_aliases.update({
+        name.lower(): number for name, number in month_numbers.items()
+    })
+    available_years = sorted({
+        int(year)
+        for api_url in API_URLS
+        for date_range in re.findall(r"(\d{8})-(\d{8})$", api_url)
+        for year in (date_range[0][:4], date_range[1][:4])
+    })
+    pilihan_periode = st.radio(
+        "Pilih Periode",
+        ["All Periode", "Custom Periode"],
+        horizontal=True
+    )
+
+    if pilihan_periode == "Custom Periode":
+        col1, col2 = st.columns(2)
+
+        with col1:
+            bulan_mulai = st.selectbox("Bulan Mulai", month_names)
+            tahun_mulai = st.selectbox("Tahun Mulai", available_years)
+
+        with col2:
+            bulan_akhir = st.selectbox("Bulan Akhir", month_names, index=11)
+            tahun_akhir = st.selectbox(
+                "Tahun Akhir",
+                available_years,
+                index=len(available_years) - 1
+            )
+
+        periode_mulai = (tahun_mulai, month_numbers[bulan_mulai])
+        periode_akhir_pilihan = (tahun_akhir, month_numbers[bulan_akhir])
+        if periode_mulai > periode_akhir_pilihan:
+            st.error("Periode mulai tidak boleh lebih besar dari periode akhir.")
+            st.stop()
 
     if st.button("Ambil Data Laba Rugi"):
         with st.spinner("Mengambil data dari API...."):
@@ -447,10 +496,42 @@ elif source == "API":
                 start_dates.append(datetime.strptime(start_date, "%Y-%m-%d"))
                 end_dates.append(datetime.strptime(end_date, "%Y-%m-%d"))
 
-            st.write(df.columns.tolist())
-                
-            periode_awal = min(start_dates)
-            periode_akhir = max(end_dates)
+            df = pd.concat(df_list, ignore_index=True)
+
+            if pilihan_periode == "Custom Periode":
+                bulan_data = df["Bulan"].astype(str).str.strip().str.lower()
+                bulan_data_angka = pd.to_numeric(bulan_data, errors="coerce")
+                bulan_data_angka = bulan_data_angka.fillna(
+                    bulan_data.map(month_aliases)
+                )
+                tahun_data = pd.to_numeric(df["Tahun"], errors="coerce")
+
+                if bulan_data_angka.isna().any() or tahun_data.isna().any():
+                    st.error("Format kolom Tahun atau Bulan dari API tidak valid.")
+                    st.stop()
+
+                periode_data = tahun_data * 12 + bulan_data_angka
+                periode_mulai_angka = tahun_mulai * 12 + month_numbers[bulan_mulai]
+                periode_akhir_angka = tahun_akhir * 12 + month_numbers[bulan_akhir]
+                df = df.loc[
+                    (periode_data >= periode_mulai_angka)
+                    & (periode_data <= periode_akhir_angka)
+                ].copy()
+
+                if df.empty:
+                    st.warning("Tidak ada data pada periode yang dipilih.")
+                    st.stop()
+
+                periode_awal = datetime(tahun_mulai, month_numbers[bulan_mulai], 1)
+                bulan_akhir_angka = month_numbers[bulan_akhir]
+                periode_akhir = datetime(
+                    tahun_akhir,
+                    bulan_akhir_angka,
+                    calendar.monthrange(tahun_akhir, bulan_akhir_angka)[1]
+                )
+            else:
+                periode_awal = min(start_dates)
+                periode_akhir = max(end_dates)
             
             if periode_awal.strftime("%b%y") == periode_akhir.strftime("%b%y"):
                 periode = periode_awal.strftime("%b%y").lower()
@@ -467,8 +548,6 @@ elif source == "API":
                 f"Perusahaan: {company_map.get(company_id, company_id).upper()} | "
                 f"Periode: {periode_awal.strftime('%Y-%m-%d')} s.d. {periode_akhir.strftime('%Y-%m-%d')}"
             )
-                
-            df = pd.concat(df_list, ignore_index=True)
                 
         st.success("Selesai!")
         st.dataframe(df.head())
