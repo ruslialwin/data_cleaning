@@ -637,9 +637,35 @@ elif source == "API (Harian)":
         list(company_options.keys())
     )
 
-    API_URLS = company_options[selected_company]
+    pilihan_periode = st.radio(
+        "Pilih Periode",
+        ["All Periode", "Custom Periode"],
+        horizontal=True
+    )
+
+    if pilihan_periode == "Custom Periode":
+        col1, col2 = st.columns(2)
+
+        with col1:
+            tanggal_mulai = st.date_input(
+                "Tanggal Mulai"
+            )
+
+        with col2:
+            tanggal_akhir = st.date_input(
+                "Tanggal Akhir"
+            )
+
+        if tanggal_mulai > tanggal_akhir:
+            st.error(
+                "Tanggal mulai tidak boleh lebih besar "
+                "dari tanggal akhir."
+            )
+            st.stop()
 
     if st.button("Ambil Data Laba Rugi Harian"):
+        API_URLS = company_options[selected_company]
+
         with st.spinner("Mengambil data dari API...."):
             df_list = []
             start_dates = []
@@ -667,7 +693,13 @@ elif source == "API (Harian)":
 
                 # format tanggal
                 df["Tanggal"] = pd.to_datetime(df["Tanggal"])
-                df["Tanggal"] = df["Tanggal"].dt.strftime("%d/%m/%Y")
+
+                if pilihan_periode == "Custom Periode":
+                    # filter sesuai input user
+                    df = df[
+                        (df["Tanggal"].dt.date >= tanggal_mulai) &
+                        (df["Tanggal"].dt.date <= tanggal_akhir)
+                    ].copy()
                 
                 cost_type_mapping = [
                     (
@@ -769,25 +801,36 @@ elif source == "API (Harian)":
                     10: "kpnj"
                 }
 
-                # mengambil informasi periode dari respons API
-                custom_domain = result["config"]["customDomain"]
+                if pilihan_periode == "Custom Periode":
+                    start_date = tanggal_mulai
+                    end_date = tanggal_akhir
 
-                start_date = None
-                end_date = None
+                    start_dates.append(start_date)
+                    end_dates.append(end_date)
+                else:
+                    # mengambil informasi periode dari respons API
+                    custom_domain = result["config"]["customDomain"]
 
-                for item in custom_domain:
-                    if isinstance(item, list):
-                        if item[0] == "date" and item[1] == ">=":
-                            start_date = item[2]
+                    start_date = None
+                    end_date = None
 
-                        if item[0] == "date" and item[1] == "<=":
-                            end_date = item[2]
+                    for item in custom_domain:
+                        if isinstance(item, list):
+                            if item[0] == "date" and item[1] == ">=":
+                                start_date = item[2]
 
-                start_dates.append(datetime.strptime(start_date, "%Y-%m-%d"))
-                end_dates.append(datetime.strptime(end_date, "%Y-%m-%d"))
-                
-                periode_awal = min(start_dates)
-                periode_akhir = max(end_dates)
+                            if item[0] == "date" and item[1] == "<=":
+                                end_date = item[2]
+
+                    start_dates.append(datetime.strptime(start_date, "%Y-%m-%d"))
+                    end_dates.append(datetime.strptime(end_date, "%Y-%m-%d"))
+
+                if pilihan_periode == "Custom Periode":
+                    periode_awal = tanggal_mulai
+                    periode_akhir = tanggal_akhir
+                else:
+                    periode_awal = min(start_dates)
+                    periode_akhir = max(end_dates)
         
                 if periode_awal.strftime("%b%y") == periode_akhir.strftime("%b%y"):
                     periode = periode_awal.strftime("%b%y").lower()
@@ -800,8 +843,13 @@ elif source == "API (Harian)":
 
             st.write(df.columns.tolist())
             
-            periode_awal = min(start_dates)
-            periode_akhir = max(end_dates)
+            if pilihan_periode == "Custom Periode":
+                periode_awal = tanggal_mulai
+                periode_akhir = tanggal_akhir
+
+            else:
+                periode_awal = min(start_dates)
+                periode_akhir = max(end_dates)
             
             filename=f"{company_map.get(company_id, company_id)}_{periode}_terekam_harian_cleaned.xlsx"
 
@@ -810,6 +858,7 @@ elif source == "API (Harian)":
                 f"Periode: {start_date} s.d. {end_date}"
             )
             df = pd.concat(df_list, ignore_index=True)
+            df["Tanggal"] = df["Tanggal"].dt.strftime("%d/%m/%Y")
 
         st.success("Selesai!")
         st.dataframe(df.head())
