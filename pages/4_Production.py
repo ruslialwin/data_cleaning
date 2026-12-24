@@ -127,6 +127,32 @@ elif source == "API":
         list(company_options.keys())
     )
 
+    pilihan_periode = st.radio(
+        "Pilih Periode",
+        ["All Periode", "Custom Periode"],
+        horizontal=True
+    )
+
+    if pilihan_periode == "Custom Periode":
+        col1, col2 = st.columns(2)
+
+        with col1:
+            tanggal_mulai = st.date_input(
+                "Tanggal Mulai"
+            )
+
+        with col2:
+            tanggal_akhir = st.date_input(
+                "Tanggal Akhir"
+            )
+
+        if tanggal_mulai > tanggal_akhir:
+            st.error(
+                "Tanggal mulai tidak boleh lebih besar "
+                "dari tanggal akhir."
+            )
+            st.stop()
+
     API_URL = company_options[selected_company]
 
     if st.button("Ambil Data Produksi"):
@@ -146,6 +172,14 @@ elif source == "API":
 
             # format tanggal
             df["Tanggal"] = pd.to_datetime(df["Tanggal"])
+
+            if(pilihan_periode == "Custom Periode"):
+                 # filter sesuai input user
+                df = df[
+                    (df["Tanggal"].dt.date >= tanggal_mulai) &
+                    (df["Tanggal"].dt.date <= tanggal_akhir)
+                ].copy()
+
             df["Tanggal"] = df["Tanggal"].dt.strftime("%d/%m/%Y")
 
             # format Total Jam Operasi
@@ -176,23 +210,26 @@ elif source == "API":
                 6: "bims",
                 10: "kpnj"
             }
+            if pilihan_periode == "Custom Periode":
+                start_dt = tanggal_mulai
+                end_dt = tanggal_akhir
+            else:
+                # mengambil informasi periode dari respons API
+                custom_domain = result["config"]["customDomain"]
 
-            # mengambil informasi periode dari respons API
-            custom_domain = result["config"]["customDomain"]
+                start_date = None
+                end_date = None
 
-            start_date = None
-            end_date = None
+                for item in custom_domain:
+                    if isinstance(item, list):
+                        if item[0] == "production_date" and item[1] == ">=":
+                            start_date = item[2]
 
-            for item in custom_domain:
-                if isinstance(item, list):
-                    if item[0] == "production_date" and item[1] == ">=":
-                        start_date = item[2]
+                        if item[0] == "production_date" and item[1] == "<=":
+                            end_date = item[2]
 
-                    if item[0] == "production_date" and item[1] == "<=":
-                        end_date = item[2]
-
-            start_dt = datetime.strptime(start_date, "%Y-%m-%d")
-            end_dt = datetime.strptime(end_date, "%Y-%m-%d")
+                start_dt = datetime.strptime(start_date, "%Y-%m-%d")
+                end_dt = datetime.strptime(end_date, "%Y-%m-%d")
 
             periode = start_dt.strftime("%d %b %y").lower() + " - " + end_dt.strftime("%d %b %y").lower()
 
@@ -200,7 +237,7 @@ elif source == "API":
 
             st.caption(
                 f"Perusahaan: {company_map.get(company_id, company_id).upper()} | "
-                f"Periode: {start_date} s.d. {end_date}"
+                f"Periode: {start_dt} s.d. {end_dt}"
             )
 
         st.success("Selesai!")
@@ -224,8 +261,8 @@ elif source == "API":
                 worksheet.set_column(col_idx, col_idx, 18, format_angka)
 
         st.write("Company ID :", company_id)
-        st.write("Start Date :", start_date)
-        st.write("End Date :", end_date)
+        st.write("Start Date :", start_dt)
+        st.write("End Date :", end_dt)
 
         st.download_button(
             label=f"Download Hasil Cleaning: {filename}",
