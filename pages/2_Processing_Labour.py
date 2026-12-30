@@ -199,12 +199,18 @@ elif source == "API":
         "BIMP": [
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimp-20250701-20251231",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimp-20260101-20260630",
-            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimp-20260701-20261231"
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimp-20260701-20260930",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimp-20261001-20261231",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimp-20270101-20270331",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimp-20270401-20270630"
         ],
         "BIMR": [
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimr-20250701-20251231",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimr-20260101-20260630",
-            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimr-20260701-20261231"
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimr-20260701-20260930",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimr-20261001-20261231",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimr-20270101-20270331",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bimr-20270401-20270630"
         ],
         "BIMS": [
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bims-20250701-20250930",
@@ -212,18 +218,26 @@ elif source == "API":
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bims-20260101-20260331",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bims-20260401-20260630",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bims-20260701-20260930",
-            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bims-20261001-20261231"
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bims-20261001-20261231",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bims-20270101-20270331",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-bims-20270401-20270630"
         ],
         "MUL": [
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-mul-20250701-20251231",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-mul-20260101-20260630",
-            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-mul-20260701-20261231"
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-mul-20260701-20260930",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-mul-20261001-20261231",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-mul-20270101-20270331",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-mul-20270401-20270630"
         ],
         "KPNJ": [
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-kpnj-20250701-20251231",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-kpnj-20260101-20260331",
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-kpnj-20260401-20260630",
-            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-kpnj-20260701-20261231"
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-kpnj-20260701-20260930",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-kpnj-20261001-20261231",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-kpnj-20270101-20270331",
+            "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-kpnj-20270401-20270630"
         ],
         "ISA": [
             "https://dashboard.mahkotagroup.com/api/powerbi-feed/processing-labour-isa-20250701-20250831",
