@@ -14,12 +14,18 @@ company_options = {
     "BIMP": [
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimp-20250701-20251231",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimp-20260101-20260630",
-        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimp-20260701-20261231"
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimp-20260701-20260930",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimp-20261001-20261231",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimp-20270101-20270331",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimp-20270401-20270630"
     ],
     "BIMR": [
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimr-20250701-20251231",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimr-20260101-20260630",
-        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimr-20260701-20261231"
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimr-20260701-20260930",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimr-20261001-20261231",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimr-20270101-20270331",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bimr-20270401-20270630"
     ],
     "BIMS": [
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bims-20250701-20250930",
@@ -27,18 +33,27 @@ company_options = {
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bims-20260101-20260331",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bims-20260401-20260630",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bims-20260701-20260930",
-        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bims-20261001-20261231"
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bims-20261001-20261231",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bims-20270101-20270331",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-bims-20270401-20270630"
     ],
     "MUL": [
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-mul-20250701-20251231",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-mul-20260101-20260630",
-        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-mul-20260701-20261231"
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-mul-20260701-20260930",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-mul-20261001-20261231",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-mul-20270101-20270331",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-mul-20270401-20270630"
+
     ],
     "KPNJ": [
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20250701-20251231",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20260101-20260331",
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20260401-20260630",
-        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20260701-20261231"
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20260701-20260930",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20261001-20261231",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20270101-20270331",
+        "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-kpnj-20270401-20270630"
     ],
     "ISA": [
         "https://dashboard.mahkotagroup.com/api/powerbi-feed/realisasi-isa-20250701-20250831",
